@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper text-ink antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+
+/* Shared look for form fields and buttons. Restyle them here and every screen follows. */
+@layer components {
+  .input { @apply rounded-md border border-line bg-white px-3 py-2 text-base; }
+  .btn-primary { @apply rounded-md bg-accent px-4 py-2 font-semibold text-white hover:bg-accent-dark disabled:opacity-60; }
+  .btn-secondary { @apply rounded-md border border-line bg-white font-medium hover:bg-paper; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

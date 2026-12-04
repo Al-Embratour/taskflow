@@ -1,0 +1,16 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+dist
+*.log
+*.tsbuildinfo
+.DS_Store
+data/
+coverage/
+.vercel/
+out/
+*.db
+*.sqlite
+*.sqlite3
