@@ -1,13 +1,16 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Express } from "express";
-import helmet from "helmet";
 import { JSON_BODY_LIMIT } from "./config/constants.js";
 import { env } from "./config/env.js";
 import { csrfGuard } from "./middlewares/csrf.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error-handler.js";
 import { globalRateLimiter } from "./middlewares/rate-limit.js";
 import { apiRouter, healthRouter } from "./routes/index.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const helmet = require("helmet") as typeof import("helmet").default;
 
 /** Builds the Express app without starting it (so tests can start it on any port). */
 export function createApp(): Express {
