@@ -1,6 +1,6 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import express, { type Express, type RequestHandler } from "express"; 
+import express, { type Express, type RequestHandler } from "express";
 import { JSON_BODY_LIMIT } from "./config/constants.js";
 import { env } from "./config/env.js";
 import { csrfGuard } from "./middlewares/csrf.js";
@@ -41,3 +41,6 @@ export function createApp(): Express {
   app.use(errorHandler);
   return app;
 }
+const app = createApp();
+
+export default app;
