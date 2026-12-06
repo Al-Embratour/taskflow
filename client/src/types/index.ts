@@ -25,7 +25,7 @@ export interface CreateTaskInput {
   title: string;
   description?: string;
   priority?: TaskPriority;
-  dueDate?: string | null;
+  dueDate: string;
 }
 
 export type UpdateTaskInput = Partial<Pick<Task, "title" | "description" | "status" | "priority" | "dueDate">>;

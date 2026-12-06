@@ -18,7 +18,7 @@ export default function TaskForm({ onAdd, fieldErrors }: TaskFormProps) {
       title: String(data.get("title") ?? ""),
       description: String(data.get("description") ?? ""),
       priority: String(data.get("priority")) as TaskPriority,
-      dueDate: String(data.get("dueDate") ?? "") || null,
+      dueDate: String(data.get("dueDate") ?? ""),
     });
     if (saved) form.reset();
   }
@@ -60,7 +60,7 @@ export default function TaskForm({ onAdd, fieldErrors }: TaskFormProps) {
 
       <div>
         <label htmlFor="dueDate" className="sr-only">Due date</label>
-        <input id="dueDate" name="dueDate" type="date" aria-invalid={!!fieldErrors.dueDate} className="input" />
+        <input id="dueDate" name="dueDate" type="date" required aria-invalid={!!fieldErrors.dueDate} className="input" />
         {fieldErrors.dueDate && <p role="alert" className="mt-1 text-sm text-danger">{fieldErrors.dueDate}</p>}
       </div>
 

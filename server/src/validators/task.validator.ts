@@ -19,15 +19,14 @@ const description = z
   .max(TASK_DESCRIPTION_MAX, `Description must be ${TASK_DESCRIPTION_MAX} characters or fewer`);
 const status = z.enum(TASK_STATUSES, "Status must be todo, in_progress or done");
 const priority = z.enum(TASK_PRIORITIES, "Priority must be low, medium or high");
-const dueDate = z.iso.date("Use the format YYYY-MM-DD").nullable(); // rejects impossible dates like 2026-02-31
-
+const dueDate = z.iso.date("Use the format YYYY-MM-DD");
 // strictObject rejects unknown fields (for example a `userId` someone tries to sneak in).
 export const createTaskSchema = z.strictObject({
   title,
   description: description.default(""),
   status: status.default("todo"),
   priority: priority.default("medium"),
-  dueDate: dueDate.default(null),
+  dueDate,
 });
 
 export const updateTaskSchema = z
@@ -36,7 +35,7 @@ export const updateTaskSchema = z
     description: description.optional(),
     status: status.optional(),
     priority: priority.optional(),
-    dueDate: dueDate.optional(),
+    dueDate: dueDate.nullable().optional(),
   })
   .refine((value) => Object.keys(value).length > 0, "Provide at least one field to update");
 

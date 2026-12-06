@@ -1,4 +1,6 @@
 import type { TaskPriority, TaskStatus } from "@/types";
+import type { CalendarView } from "@/types/calendar";
+
 
 // Fixed values and display labels used by the UI. Rename a label or recolor a column here.
 
@@ -16,3 +18,21 @@ export const PRIORITY_OPTIONS: { value: TaskPriority; label: string; edgeClass: 
   { value: "medium", label: "Medium priority", edgeClass: "border-l-warn" },
   { value: "high", label: "High priority", edgeClass: "border-l-danger" },
 ];
+
+
+export const CALENDAR_VIEWS: { value: CalendarView; label: string }[] = [
+  { value: "daily", label: "Daily" },
+  { value: "weekly", label: "Weekly" },
+  { value: "monthly", label: "Monthly" },
+  { value: "yearly", label: "Yearly" },
+];
+
+export const WEEK_DAYS = [
+  "Saturday",
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+] as const;
